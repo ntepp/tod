@@ -1,0 +1,17 @@
+alerting:
+  notifications:
+    late_order:
+      delay: PT2M
+      applicable-statuses: [CREATED, SENT]
+      message: "L'ordre n'a pas été ouvert ou placé après 2 minutes."
+      groups: [TRADERS]
+    expired_order:
+      delay: PT10M
+      applicable-statuses: [CREATED, SENT, OPENED]
+      message: "L'ordre a expiré."
+      groups: [SUPPORT]
+    system_error:
+      delay: PT0S
+      applicable-statuses: []
+      message: "Erreur système détectée."
+      groups: [ADMINS]
